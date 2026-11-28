@@ -45,7 +45,7 @@ app.on('web-contents-created', (_event, contents) => {
     contents.on('will-navigate', (event, url) => {
       const parsed = new URL(url)
       const allowedHosts = ['chatgpt.com', 'auth0.openai.com', 'auth.openai.com', 'accounts.google.com', 'login.microsoftonline.com', 'appleid.apple.com']
-      const isAllowed = allowedHosts.some(
+      const isAllowed = parsed.hostname === 'login.live.com' || allowedHosts.some(
         (h) => parsed.hostname === h || parsed.hostname.endsWith('.' + h)
       )
       if (!isAllowed) {
